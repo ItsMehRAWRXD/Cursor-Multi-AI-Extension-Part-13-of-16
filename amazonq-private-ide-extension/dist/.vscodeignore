@@ -1,0 +1,11 @@
+node_modules/
+*.vsix
+dist/
+build.js
+package.js
+test.js
+.git/
+.gitignore
+*.log
+.DS_Store
+Thumbs.db

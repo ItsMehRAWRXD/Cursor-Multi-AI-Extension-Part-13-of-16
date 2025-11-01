@@ -1,0 +1,305 @@
+/* IDE Layout */
+.ide-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: 40px 1fr 200px;
+    height: 100vh;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Header */
+.ide-header {
+    grid-column: 1 / -1;
+    background: #323232;
+    border-bottom: 1px solid #1e1e1e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+}
+
+.header-left, .header-center, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-center {
+    flex: 1;
+}
+
+.header-btn {
+    background: none;
+    border: none;
+    color: #d4d4d4;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 16px;
+}
+
+.header-btn:hover {
+    background: #2d2d2d;
+}
+
+.app-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #d4d4d4;
+}
+
+/* Sidebar */
+.ide-sidebar {
+    background: #252526;
+    border-right: 1px solid #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.sidebar-tabs {
+    display: flex;
+    background: #2d2d2d;
+    border-bottom: 1px solid #1e1e1e;
+}
+
+.sidebar-tab {
+    flex: 1;
+    padding: 8px;
+    background: none;
+    border: none;
+    color: #858585;
+    cursor: pointer;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.sidebar-tab:hover {
+    color: #d4d4d4;
+}
+
+.sidebar-tab.active {
+    color: #d4d4d4;
+    border-bottom: 2px solid #007acc;
+}
+
+.sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+}
+
+.sidebar-panel {
+    display: none;
+    height: 100%;
+}
+
+.sidebar-panel.active {
+    display: block;
+}
+
+/* Main Editor Area */
+.ide-main {
+    display: flex;
+    flex-direction: column;
+    background: #1e1e1e;
+}
+
+/* Footer */
+.ide-footer {
+    grid-column: 1 / -1;
+    background: #252526;
+    border-top: 1px solid #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.footer-tabs {
+    display: flex;
+    background: #2d2d2d;
+    border-bottom: 1px solid #1e1e1e;
+}
+
+.footer-tab {
+    padding: 6px 12px;
+    background: none;
+    border: none;
+    color: #858585;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.footer-tab:hover {
+    color: #d4d4d4;
+}
+
+.footer-tab.active {
+    color: #d4d4d4;
+    background: #1e1e1e;
+}
+
+.footer-content {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.footer-panel {
+    display: none;
+    height: 100%;
+}
+
+.footer-panel.active {
+    display: block;
+}
+
+/* Resizers */
+.resizer {
+    position: absolute;
+    background: transparent;
+    z-index: 10;
+}
+
+.resizer:hover {
+    background: #007acc;
+}
+
+.resizer-right {
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    cursor: ew-resize;
+}
+
+.resizer-top {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    cursor: ns-resize;
+}
+
+/* File Tree */
+#file-tree {
+    padding: 8px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.file-item:hover {
+    background: #2d2d2d;
+}
+
+.file-item.selected {
+    background: #094771;
+}
+
+.file-item.directory {
+    font-weight: 500;
+}
+
+.file-children {
+    margin-left: 16px;
+}
+
+/* Terminal Container */
+#terminal-container {
+    height: 100%;
+    background: #1e1e1e;
+}
+
+#xterm-terminal {
+    height: 100%;
+    padding: 8px;
+}
+
+/* Output Panel */
+#output-panel {
+    padding: 12px;
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    overflow-y: auto;
+}
+
+/* Problems Panel */
+#problems-panel {
+    padding: 12px;
+}
+
+.problem-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    margin: 2px 0;
+    background: #2d2d2d;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.problem-item:hover {
+    background: #323232;
+}
+
+.problem-severity {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.problem-severity.error {
+    background: #f48771;
+}
+
+.problem-severity.warning {
+    background: #cca700;
+}
+
+.problem-severity.info {
+    background: #75beff;
+}
+
+.problem-message {
+    flex: 1;
+    font-size: 12px;
+}
+
+.problem-location {
+    font-size: 11px;
+    color: #858585;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .ide-layout {
+        grid-template-columns: 200px 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .ide-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .ide-sidebar {
+        position: absolute;
+        left: 0;
+        top: 40px;
+        bottom: 200px;
+        width: 250px;
+        z-index: 100;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+    }
+}
